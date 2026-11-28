@@ -12,6 +12,7 @@
     python3 fare.py 4 8 12 30   # 批量计算多个里程
 """
 
+import math
 import sys
 
 # 分段上界（含）-> 票价；上界为「含」语义（≤4 公里 = 3 元）
@@ -34,8 +35,8 @@ def fare_from_km(km: float) -> int:
     for upper, price in BANDS:
         if km <= upper:
             return price
-    # > 50 公里：每 15 公里加 1 元（50-65=11, 65-80=12, ...）
-    return 11 + int((km - 50) // 15)
+    # 超过 50 公里的部分每满或不足 15 公里加 1 元；区间上界包含在本档。
+    return 10 + math.ceil((km - 50) / 15)
 
 
 def print_table() -> None:
